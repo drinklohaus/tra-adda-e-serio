@@ -1,0 +1,2 @@
+q="$1"; out="$2"
+for i in 1 2 3; do for h in https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter https://overpass.kumi.systems/api/interpreter; do curl -s -m 100 "$h" --data-urlencode "data=$q" -o "$out"; if python3 -c "import json;d=json.load(open('$out'));assert d['elements']" 2>/dev/null; then echo "$out ok $h"; exit; fi; sleep 2; done; done; echo "$out KO"

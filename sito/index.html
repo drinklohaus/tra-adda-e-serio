@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Tra Adda e Serio</title>
+<meta name="description" content="Fontanili, rogge, boschi, cascine e luoghi antichi tra Adda e Serio: una mappa con una pagina per ogni luogo, le sue storie e le sue fonti.">
+<meta property="og:title" content="Tra Adda e Serio">
+<meta property="og:description" content="Sapere che esistono è il primo passo per prendersene cura.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://drinklohaus.github.io/tra-adda-e-serio/copertina.jpg">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="caratteri/caratteri.css">
+<link rel="stylesheet" href="stile.css">
+</head><body>
+<div id="app">
+<main id="lato">
+ <section id="indice">
+  <h1>Tra Adda e Serio</h1>
+  <p class="motto">Sapere che esistono è il primo passo per prendersene cura.</p>
+  <p>Fontanili, rogge, boschi, cascine e luoghi antichi, dalla fascia delle risorgive fino a dove i due fiumi si incontrano. Ogni luogo ha la sua pagina: molte raccontano già una storia, le altre aspettano chi la conosce. <a href="perche.html">Perché esiste questa mappa</a></p>
+  <button id="caso" class="primo">Portami in un posto a caso</button>
+  <section id="coda" hidden></section>
+  <div class="strati" id="strati"></div>
+  <h2 id="avT">Fontanili ricontrollati</h2>
+  <div class="avanza"><i id="avB"></i></div><p class="nota" id="avN">Carico le schede…</p>
+  <h2>Cerca</h2>
+  <input id="cerca" type="search" placeholder="Nome, comune o località" aria-label="Cerca un punto" autocomplete="off">
+  <div class="riga" style="margin-top:8px"><select id="comune" aria-label="Comune"><option value="">Tutti i comuni</option></select>
+  <select id="visti" aria-label="Schede"><option value="">Visti e da vedere</option><option value="no">Solo da vedere</option><option value="si">Solo già visti</option></select></div>
+  <h2>Piste da cui partire</h2>
+  <div class="piste" id="piste"></div>
+  <p class="nota" id="conta" role="status" style="margin-top:14px"></p>
+  <ul id="esiti"></ul><button id="altri" hidden>Mostra altri</button>
+  <h2>Aggiungi e scarica</h2>
+  <div class="riga"><button id="nuovo" class="primo">Aggiungi un punto</button><button id="kml" hidden>Scarica KML</button><button id="csv" hidden>Scarica CSV</button></div>
+  <p class="nota" id="scN" style="margin-top:8px"></p>
+  <details><summary>Da dove vengono i dati</summary>
+   <p><b>Fontanili.</b> Censimento di Regione Lombardia, rilievi 2009-2011, unito alla mappa Google di partenza. I doppioni sono stati abbinati per distanza e nome: qualche errore è possibile.</p>
+   <p><b>Rogge e canali.</b> Reticolo dei consorzi di bonifica, reticolo minore dei Comuni, rete SIBITeR e OpenStreetMap, uniti togliendo i tracciati doppi. Le maggiori sono i corsi a cui almeno una fonte dà un nome, le minori tutti gli altri tratti: la divisione segue il nome, non la portata. Nomi e percorsi possono cambiare da una fonte all'altra, e i fossi più piccoli mancano.</p>
+   <p><b>Percorsi.</b> Itinerari segnalati in OpenStreetMap: sentieri del CAI di Crema, percorsi del Parco del Serio, ciclovie provinciali e regionali, e quello degli Amici dei Fontanili di Dovera. Le linee arancioni sottili sono le altre piste ciclabili. Fondo, segnaletica e interruzioni vanno verificati sul posto.</p>
+   <p><b>Cascine.</b> Toponimi ufficiali del database topografico regionale, completati con OpenStreetMap. Quelle con scheda storica vengono dal catalogo Lombardia Beni Culturali, che nel Cremasco è molto incompleto: l'assenza di una scheda non dice nulla sul valore.</p>
+   <p><b>Boschi.</b> Carta forestale regionale, sopra i 3.000 metri quadrati. Il tipo di bosco è un indizio, non una prova di antichità.</p>
+   <p><b>Luoghi.</b> Lombardia Beni Culturali e OpenStreetMap. Le santelle censite sono poche rispetto a quelle vere.</p>
+   <p><b>Pagine dei luoghi.</b> I testi sono riscritti a partire dalle fonti elencate in fondo a ogni pagina: Wikipedia, Lombardia Beni Culturali, Amici dei Fontanili di Dovera. Dove non c'è una storia, la pagina riporta soltanto i dati di censimento. Le foto indicano autore e licenza.</p>
+   <p><b>Foto aeree.</b> Il volo GAI del 1954-55, di proprietà dell'Istituto Geografico Militare, e l'ortofoto AGEA del 2021 arrivano in diretta dal servizio di consultazione di Regione Lombardia: qui non ne viene conservata nessuna copia. Se quel servizio è fermo, le foto non si vedono.</p>
+   <p><b>Perimetro.</b> Adda e Serio seguono il corso reale. Il lato nord è una linea provvisoria tracciata sopra gli ultimi fontanili, da Rivolta a Mozzanica passando per Caravaggio.</p>
+   <p>Dati © OpenStreetMap contributors (ODbL) e Regione Lombardia. <a href="perche.html#licenze">Licenze e fonti per esteso</a>.</p>
+  </details>
+ </section>
+ <section id="scheda" hidden></section>
+</main>
+<div id="campo"><div id="mappa" role="application" aria-label="Mappa del territorio"></div>
+ <div id="fondo" role="group" aria-label="Sfondo"><button data-f="carta" aria-pressed="true">Carta</button><button data-f="54">1954</button><button data-f="21">2021</button><button data-f="sip">Confronta</button></div>
+ <div id="sip" hidden><span>1954</span><span>2021</span><i role="slider" tabindex="0" aria-label="Sposta il confine tra 1954 e 2021" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⇔</i></div>
+ <div id="mira" hidden></div>
+</div>
+</div>
+<article id="pagina" tabindex="-1" hidden></article>
+<script src="lib/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="js/ponte.js"></script>
+<script src="js/mappa.js"></script></body></html>

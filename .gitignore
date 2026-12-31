@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+.env
+strumenti/scaricati/
+foto-censimento/
+docs/RICHIESTA-REGIONE.md
