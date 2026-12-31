@@ -14,7 +14,7 @@ e poi http://localhost:8000. Non serve installare altro.
 
 ## Contribuire
 
-Dalla pagina di un luogo, con "Proponi una modifica". Le proposte arrivano qui come Issue ed entrano nella mappa quando ricevono l'etichetta `approvata`. Le regole sono poche: di' da dove viene quello che sai, non copiare testi di altri, chiedi il permesso prima di nominare una persona o indicare qualcosa in una proprietà privata.
+Dalla pagina di un luogo, con "Proponi una modifica". Si apre una mail già scritta, a cui puoi allegare le foto. La proposta entra nella mappa dopo l'approvazione. Le regole sono poche: di' da dove viene quello che sai, non copiare testi di altri, chiedi il permesso prima di nominare una persona o indicare qualcosa in una proprietà privata.
 
 ## Da dove vengono i dati
 

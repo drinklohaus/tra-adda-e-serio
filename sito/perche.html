@@ -17,7 +17,7 @@ main .motto{font-size:30px}main .prosa{font:400 21px/1.58 Spectral,Georgia,serif
 </div>
 <h2>Come contribuire</h2>
 <p id="chiuso">I contributi non sono ancora aperti: per ora la mappa si può consultare.</p>
-<div id="aperto" hidden><p>Apri la pagina di un luogo e scegli "Proponi una modifica". Puoi correggere, raccontare, scrivere come lo chiamate, allegare foto tue. Le proposte passano da GitHub, dove serve un account gratuito, ed entrano nella mappa dopo l'approvazione.</p>
+<div id="aperto" hidden><p>Apri la pagina di un luogo e scegli "Proponi una modifica". Puoi correggere, raccontare, scrivere come lo chiamate, allegare foto tue. Si apre una mail già scritta: la invii e, dopo l'approvazione, la proposta entra nella mappa. Il tuo indirizzo non viene pubblicato, e il tuo nome compare solo se ti firmi.</p>
 <p>Tre regole: scrivi da dove viene quello che sai, non copiare testi di altri, e chiedi il permesso prima di fare il nome di una persona o di indicare qualcosa in una proprietà privata.</p></div>
 <h2>Prima di partire</h2>
 <p>Molti luoghi sono su terreno privato. Che un punto sia sulla mappa non vuol dire che ci si possa entrare: resta sulle strade aperte, chiudi i cancelli che trovi chiusi, non calpestare i campi coltivati.</p>
@@ -31,5 +31,5 @@ main .motto{font-size:30px}main .prosa{font:400 21px/1.58 Spectral,Georgia,serif
 <li><b>Caratteri e librerie.</b> Overpass e Spectral (SIL Open Font License), Leaflet (BSD).</li>
 </ul>
 </main>
-<script src="config.js"></script><script>if (window.TAS?.repo) { document.getElementById("chiuso").hidden = true; document.getElementById("aperto").hidden = false }</script>
+<script src="config.js"></script><script>if (window.TAS?.posta?.every(Boolean)) { document.getElementById("chiuso").hidden = true; document.getElementById("aperto").hidden = false }</script>
 </body></html>

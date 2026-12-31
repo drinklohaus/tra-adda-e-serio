@@ -1,18 +1,22 @@
 # I contributi
 
-## Adesso: le Issue di GitHub
+## Adesso: per mail
 
-1. Chi conosce un luogo sceglie "Proponi una modifica": si apre una Issue già compilata, a cui può trascinare le foto.
-2. Chi cura la mappa legge, e se va bene mette l'etichetta `approvata`.
-3. `proposta.yml` applica la proposta, controlla i dati, chiude la Issue e ripubblica il sito.
+1. Chi conosce un luogo sceglie "Proponi una modifica" e compila. Si apre una mail già scritta, a cui può allegare le foto.
+2. Chi cura la mappa legge la mail. Se va bene chiede a Claude di applicarla, oppure salva il testo in un file fuori dal repository e lancia `node strumenti/applica.mjs proposta.txt foto1.jpg`.
+3. `node strumenti/controlla.mjs`, un'occhiata in locale, commit e push: il sito si ripubblica.
 
-Costa zero e non c'è un server da curare. Ha due limiti: serve un account GitHub, e anche le foto aspettano l'approvazione.
+Nel sito entra solo quello che sta tra le righe con le parentesi quadre: mai l'indirizzo di chi scrive, e il nome solo se c'è una `[Firma]`. Le mail e gli allegati originali non vanno nel repository, che è pubblico.
 
-Prima di approvare: la fonte c'è? Le foto sono di chi le manda? Si riconosce qualcuno, o compare un indirizzo privato? Le foto dei telefoni possono contenere la posizione dello scatto.
+Costa zero, non serve un account e non c'è un server da curare. I limiti: serve un programma di posta sul dispositivo (se manca, la pagina mostra testo e indirizzo da copiare), l'indirizzo di arrivo è pubblico, e anche le foto aspettano l'approvazione.
 
-## Dopo: chiunque, con la sola email
+`proposta.yml` resta come seconda strada: una Issue con lo stesso testo, più l'etichetta `approvata`, entra nel sito da sola.
 
-L'obiettivo resta quello deciso all'inizio: le modifiche ai testi passano dall'approvazione, le foto compaiono subito, e può partecipare anche chi non sa che cosa sia GitHub. Serve un database con accesso via email, e si riscrive solo `sito/js/ponte.js`.
+Prima di approvare: la fonte c'è? Le foto sono di chi le manda? Si riconosce qualcuno, o compare un indirizzo privato? Le foto dei telefoni possono contenere la posizione dello scatto: va tolta prima di applicarle.
+
+## Dopo: un database con accesso via email
+
+L'obiettivo resta quello deciso all'inizio: le modifiche ai testi passano dall'approvazione, le foto compaiono subito, senza passare da una mail. Serve un database con accesso via email, e si riscrive solo `sito/js/ponte.js`.
 
 Regole da far rispettare al database, non solo alla pagina:
 - `schede` e `aggiunte`: leggono tutti, scrive solo chi cura la mappa.
