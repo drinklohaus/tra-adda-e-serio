@@ -8,7 +8,7 @@
 | Foto dei fontanili 2009-2011 | escluse dal sito | Censimento dei fontanili, Regione Lombardia. Licenza non trovata: il sito non le mostra e il repository non le contiene |
 | Volo GAI 1954-55 | non conservato | Istituto Geografico Militare. Letto in diretta dal servizio regionale |
 | Ortofoto AGEA 2021 | non conservata | AGEA. Letta in diretta dal servizio regionale |
-| Immagini d'epoca | per ora solo collegamenti | Wikimedia Commons, licenza indicata una per una |
+| Immagini dei luoghi, d'epoca e di oggi | `sito/i/` | Wikimedia Commons, ridotte di dimensione. Autore, licenza e fonte sono indicati una per una in `pagine.json` e sotto ogni immagine |
 | Leaflet | `sito/lib/` | BSD 2-Clause |
 | Overpass, Spectral | `sito/caratteri/` | SIL Open Font License 1.1 |
 | Codice del sito | `sito/js/`, `sito/*.html`, `strumenti/` | MIT, testo in `LICENSE`. Vale solo per il codice, non per i dati, i racconti e le immagini |

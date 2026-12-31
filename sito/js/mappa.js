@@ -5,7 +5,7 @@ const STATI={f:["Attivo","Acqua ferma","Asciutto","Interrato o scomparso","Non t
 const DOM=[["q1","Che cos'è?"],["q2","Che cosa c'era prima?"],["q3","Perché esiste ancora?"],["q4","Chi se lo ricorda?"],["q5","Che cosa lo minaccia?"]];
 const PISTE=[
  ["storie","Luoghi con una storia","Raccontati a partire da documenti, cataloghi e tradizioni",x=>!!(PG[x.id]?.t||SCH[x.id]?.testo)],
- ["foto","Luoghi con immagini d'epoca","Incisioni, cartoline e foto, con il collegamento alla fonte",x=>!!PG[x.id]?.st||(FOT[x.id]||[]).some(f=>vecchia(f))],
+ ["foto","Luoghi con immagini d'epoca","Incisioni, cartoline e foto, con il collegamento alla fonte",x=>!!PG[x.id]?.st||!!PG[x.id]?.im?.some(i=>i.h)||(FOT[x.id]||[]).some(f=>vecchia(f))],
  ["solo","Fontanili che il censimento non ha","Erano sulla mappa di partenza, ma non tra quelli rilevati dalla Regione",x=>x.k=="f"&&x.solo],
  ["secchi","Fontanili già in difficoltà","Inattivi, inaccessibili o con periodi di secca nel 2009-2011",x=>x.k=="f"&&!x.solo&&(x.st!="Attivo"||/asciutt/i.test(x.acq||""))],
  ["lungo","Percorsi che toccano i fontanili","Ne incontrano almeno due a meno di 200 metri",x=>(x.k=="s"||x.k=="w")&&(x.vf||[]).length>1],
